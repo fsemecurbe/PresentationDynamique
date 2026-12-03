@@ -161,21 +161,100 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:32px}
   #cstat,#rstat,#pstat{display:none}
 }
 @media(hover:none){.stage:not(.play) .map{pointer-events:none}}
+/* ---- Introduction (partie non défilante) ---- */
+.intro{padding:clamp(56px,8vw,120px) max(5vw,16px);border-bottom:1px solid var(--line)}
+.intro-in{max-width:1120px;margin:0 auto}
+.intro .ih{font:700 clamp(32px,4.6vw,54px)/1.04 Archivo,system-ui,sans-serif;margin:0 0 18px;max-width:20ch;text-wrap:balance}
+.intro .acc{background:linear-gradient(90deg,var(--b),var(--r));-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro-lead{font:600 clamp(20px,2.4vw,27px)/1.3 Archivo,system-ui,sans-serif;margin:0 0 clamp(28px,4vw,44px);max-width:36ch}
+.intro-lead em{font-style:normal;box-shadow:inset 0 -.32em 0 light-dark(rgba(224,57,62,.22),rgba(224,57,62,.38))}
+.intro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.intro .prose p{font-size:17.5px;line-height:1.65;margin:0 0 16px}
+dfn{font-style:normal;font-weight:600}
+.maup{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2vw,22px)}
+.maup svg{display:block;width:100%;height:auto}
+.maup .d{stroke:var(--ink);stroke-width:1.5;stroke-opacity:.55}
+.maup .db{fill:rgba(47,91,234,.16)}.maup .dr{fill:rgba(224,57,62,.16)}
+.maup .pb{fill:var(--b)}.maup .pr{fill:var(--r)}
+.maup-cap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px;text-align:center;font-size:14px}
+.maup-cap div{display:grid;gap:2px}
+.maup-cap b{color:var(--mute);font-weight:600}
+.maup-cap span{font:700 18px Archivo,system-ui,sans-serif}
+.maup-cap i{font-style:normal}.maup-cap .vb{color:var(--b)}.maup-cap .vr{color:var(--r)}
+.maup figcaption{font-size:13px;color:var(--mute);margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.pull{margin:clamp(40px,6vw,72px) 0;padding:4px 0 4px clamp(18px,2.5vw,28px);border-left:5px solid;border-image:linear-gradient(var(--b),var(--r)) 1;font:600 clamp(23px,3vw,34px)/1.22 Archivo,system-ui,sans-serif;max-width:32ch;text-wrap:balance}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(14px,2vw,22px)}
+.theme,.bridge{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,2.6vw,30px)}
+.intro .n{font:700 14px Archivo,system-ui,sans-serif;letter-spacing:.08em;color:var(--b);margin:0 0 6px}
+.theme h3,.bridge h3{font:700 clamp(20px,2vw,24px)/1.2 Archivo,system-ui,sans-serif;margin:0 0 12px;text-wrap:balance}
+.theme p,.bridge p{margin:0 0 12px;line-height:1.6}
+.theme p:last-child,.bridge p:last-child{margin-bottom:0}
+.theme .hl{font-weight:600;padding:10px 14px;border-radius:8px;background:var(--bg);border-left:3px solid var(--r)}
+.bridge{margin-top:clamp(14px,2vw,22px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(18px,3vw,40px);align-items:end;
+  background:linear-gradient(120deg,light-dark(rgba(47,91,234,.08),rgba(47,91,234,.16)),light-dark(rgba(224,57,62,.08),rgba(224,57,62,.16))),var(--card)}
+.bridge p{max-width:68ch}
+.go{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:10px;background:var(--ink);color:var(--bg);font:600 16px "Public Sans",sans-serif;text-decoration:none;white-space:nowrap}
+.go:hover{opacity:.88}.go:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+@media(max-width:900px){.intro-grid{grid-template-columns:minmax(0,1fr)}.bridge{grid-template-columns:minmax(0,1fr);align-items:start}.go{justify-self:start}}
+
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="hero-in">
     <p class="kicker">Une histoire de découpages</p>
-    <h1>Les dessous des cartes : la spatialisation de l'information</h1>
-    <p class="lede">Une élection jouée avec 700 électeurs, puis 1 890 restaurants à Toulouse. À chaque fois les données restent les mêmes : seule change la façon de découper l'espace pour les compter. Et à chaque fois, la carte raconte autre chose.</p>
+    <h1>Les dessous des cartes, la spatialisation de l'information</h1>
+    <p class="lede">Faire une carte n’a jamais été aussi simple avec les outils actuels de géomatique. Pourtant, faire une carte ne sera jamais une opération anodine, car cela interroge le rôle de l’espace dans la formation d’une information statistique.  </p>
     <p class="scroll-hint">Faites défiler pour commencer ↓</p>
   </div>
 </header>
 
+<section class="intro" id="intro">
+  <div class="intro-in">
+    <p class="kicker">Avant la carte</p>
+    <h2 class="ih">Le <span class="acc">MAUP</span>&nbsp;: quand le découpage change la carte</h2>
+    <p class="intro-lead">Changez le découpage, et la carte raconte une <em>autre histoire</em>.</p>
+    <div class="intro-grid">
+      <div class="prose">
+        <p>C’est, en une phrase, le <dfn>Modifiable Areal Unit Problem</dfn> (MAUP), ou problème des unités spatiales modifiables, formalisé par Stan Openshaw&nbsp;: les résultats d’une analyse statistique dépendent du découpage spatial utilisé.</p>
+        <p>À première vue, cette propriété de l’espace semble triviale. Elle interroge pourtant (ou devrait interroger) tous les métiers de la valorisation des données.</p>
+      </div>
+      <figure class="maup">
+        <svg viewBox="0 0 440 200" role="img" aria-label="Les mêmes 25 électeurs découpés en lignes puis en colonnes"><rect class="d db" x="10" y="10" width="180" height="36"/><rect class="d db" x="10" y="46" width="180" height="36"/><rect class="d db" x="10" y="82" width="180" height="36"/><rect class="d dr" x="10" y="118" width="180" height="36"/><rect class="d dr" x="10" y="154" width="180" height="36"/><circle class="pb" cx="28" cy="28" r="9"/><circle class="pb" cx="64" cy="28" r="9"/><circle class="pr" cx="100" cy="28" r="9"/><circle class="pr" cx="136" cy="28" r="9"/><circle class="pb" cx="172" cy="28" r="9"/><circle class="pb" cx="28" cy="64" r="9"/><circle class="pr" cx="64" cy="64" r="9"/><circle class="pb" cx="100" cy="64" r="9"/><circle class="pr" cx="136" cy="64" r="9"/><circle class="pb" cx="172" cy="64" r="9"/><circle class="pr" cx="28" cy="100" r="9"/><circle class="pb" cx="64" cy="100" r="9"/><circle class="pr" cx="100" cy="100" r="9"/><circle class="pb" cx="136" cy="100" r="9"/><circle class="pb" cx="172" cy="100" r="9"/><circle class="pr" cx="28" cy="136" r="9"/><circle class="pr" cx="64" cy="136" r="9"/><circle class="pr" cx="100" cy="136" r="9"/><circle class="pr" cx="136" cy="136" r="9"/><circle class="pb" cx="172" cy="136" r="9"/><circle class="pr" cx="28" cy="172" r="9"/><circle class="pr" cx="64" cy="172" r="9"/><circle class="pr" cx="100" cy="172" r="9"/><circle class="pr" cx="136" cy="172" r="9"/><circle class="pb" cx="172" cy="172" r="9"/><rect class="d dr" x="250" y="10" width="36" height="180"/><rect class="d dr" x="286" y="10" width="36" height="180"/><rect class="d dr" x="322" y="10" width="36" height="180"/><rect class="d dr" x="358" y="10" width="36" height="180"/><rect class="d db" x="394" y="10" width="36" height="180"/><circle class="pb" cx="268" cy="28" r="9"/><circle class="pb" cx="304" cy="28" r="9"/><circle class="pr" cx="340" cy="28" r="9"/><circle class="pr" cx="376" cy="28" r="9"/><circle class="pb" cx="412" cy="28" r="9"/><circle class="pb" cx="268" cy="64" r="9"/><circle class="pr" cx="304" cy="64" r="9"/><circle class="pb" cx="340" cy="64" r="9"/><circle class="pr" cx="376" cy="64" r="9"/><circle class="pb" cx="412" cy="64" r="9"/><circle class="pr" cx="268" cy="100" r="9"/><circle class="pb" cx="304" cy="100" r="9"/><circle class="pr" cx="340" cy="100" r="9"/><circle class="pb" cx="376" cy="100" r="9"/><circle class="pb" cx="412" cy="100" r="9"/><circle class="pr" cx="268" cy="136" r="9"/><circle class="pr" cx="304" cy="136" r="9"/><circle class="pr" cx="340" cy="136" r="9"/><circle class="pr" cx="376" cy="136" r="9"/><circle class="pb" cx="412" cy="136" r="9"/><circle class="pr" cx="268" cy="172" r="9"/><circle class="pr" cx="304" cy="172" r="9"/><circle class="pr" cx="340" cy="172" r="9"/><circle class="pr" cx="376" cy="172" r="9"/><circle class="pb" cx="412" cy="172" r="9"/></svg>
+        <div class="maup-cap">
+          <div><b>En lignes</b><span><i class="vb">Bleu 3</i> – <i class="vr">2 Rouge</i></span></div>
+          <div><b>En colonnes</b><span><i class="vb">Bleu 1</i> – <i class="vr">4 Rouge</i></span></div>
+        </div>
+        <figcaption>Les mêmes 25 électeurs (11 bleus, 14 rouges), deux découpages en cinq circonscriptions&nbsp;: deux vainqueurs différents.</figcaption>
+      </figure>
+    </div>
+    <blockquote class="pull">Si un autre découpage donne un résultat totalement différent, existe-t-il une vérité en dehors du regard du cartographe&nbsp;?</blockquote>
+    <div class="themes">
+      <article class="theme">
+        <p class="n">01</p>
+        <h3>Une question pour toute la statistique</h3>
+        <p>Cette question ne concerne pas seulement la géographie statistique&nbsp;: elle touche toute la statistique. À chaque mise à jour des nomenclatures, les résultats des analyses sont plus ou moins bousculés. Nomenclatures et découpages territoriaux sont autant de lunettes posées sur le monde.</p>
+        <p>Mais, contrairement aux nomenclatures, les découpages territoriaux jouent un rôle politique majeur&nbsp;: ce sont les espaces de la vie démocratique. À chaque territoire son élection… et son lot de critiques sur le «&nbsp;millefeuille administratif&nbsp;».</p>
+      </article>
+      <article class="theme">
+        <p class="n">02</p>
+        <h3>Le piège territorial</h3>
+        <p>Or le territoire du statisticien n’est pas celui de l’acteur public. En reprenant sans recul les périmètres administratifs, le statisticien légitime l’acteur public sans toujours mesurer ce que cela implique.</p>
+        <p>Le géographe John Agnew a appelé ce phénomène le «&nbsp;piège territorial&nbsp;»&nbsp;: les phénomènes observés débordent allègrement les contours administratifs.</p>
+        <p class="hl">Pour comprendre les dynamiques spatiales, la frontière compte souvent plus encore que le territoire.</p>
+      </article>
+    </div>
+    <div class="bridge">
+      <div>
+        <p class="n">03</p>
+        <h3>Spatialiser ou territorialiser&nbsp;?</h3>
+        <p>Produire une carte oblige donc à se demander ce que signifie spatialiser, ou territorialiser, l’information statistique. Avant d’évaluer différents outils qui permettent de sortir des territoires administratifs, voyons à quel point le MAUP peut poser problème, à travers un exemple célèbre de manipulation spatiale&nbsp;: le <b>gerrymandering</b>. Il consiste à redessiner les contours de la carte électorale pour s’assurer d’être réélu.</p>
+      </div>
+      <a class="go" href="#ch-gerry">Commencer <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</section>
 
-
-   
 <!-- ===================== 1. GERRYMANDERING ===================== -->
 <section class="chap" id="ch-gerry">
   <div class="steps">
