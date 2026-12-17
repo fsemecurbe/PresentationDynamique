@@ -374,18 +374,39 @@ dfn{font-style:normal;font-weight:600}
       <h2>1 890 établissements de restauration</h2>
       <p>Restaurants, restauration rapide, cafés, bars… Pour passer de ces points à une carte de densité, la méthode la plus simple consiste à poser une grille et à <b>compter</b> les établissements dans chaque carreau. La densité est ce compte divisé par la surface du carreau.</p>
     </div></div>
+    <div class="step" data-ch="carro" data-s='{"cells":true,"pas":500,"dec":0,"view":"all"}'><div class="card">
+      <h2>Mais quelle taille de carreaux choisir ?</h2>
+      <p>Avec une taille de carreaux de <b>500 m</b>, on observe un centre bien identifié, mais aussi un confetti de pôles secondaires non structurés.</p>
+    </div></div>
     <div class="step" data-ch="carro" data-s='{"cells":true,"pas":200,"dec":0,"view":"all"}'><div class="card">
-      <h2>Carreaux de 200 m : des confettis</h2>
-      <p>489 carreaux contiennent au moins un établissement, et plus de la moitié n'en contiennent qu'<b>un seul</b>. La carte reproduit le semis de points sans le résumer.</p>
+      <h2>Carreaux de 200 m : le constat est exacerbé</h2>
+      <p>Les carreaux sont trop petits pour délimiter le centre ville.</p>
     </div></div>
     <div class="step" data-ch="carro" data-s='{"cells":true,"pas":1000,"dec":0,"view":"all"}'><div class="card">
-      <h2>Carreaux de 1 km : les pôles apparaissent</h2>
-      <p>La carte devient lisible, mais elle prend la forme de la grille : des marches d'escalier. Le carreau le plus dense compte <b>493 établissements</b>.</p>
+      <h2>Carreaux de 1 km : on retrouve le centre-ville...</h2>
+      <p>mais son contour est grossier et les pôles périphériques sont masqués.</p>
+    </div></div>
+    <div class="step" data-ch="carro" data-s='{"cells":true,"pas":1000,"dec":0,"view":"centre"}'><div class="card">
+      <h2>La taille des carreaux n'est pas le seul facteur en jeu…</h2>
+	  <p>Nous allons à présent observer l'impact du décalage de l'origine de la grille.</p>
+    </div></div>
+    <div class="step" data-ch="carro" data-s='{"cells":true,"pas":1000,"dec":10,"view":"centre"}'><div class="card">
+      <h2>Même taille, grille décalée de 100 m</h2>
+      <p>On décale simplement la grille de 100 m. Aucun restaurant n'a bougé, et pourtant le  résultat n'est plus le même.</p>
+      <p>C'est le <b>problème de l'unité spatiale modifiable</b>, le même que pour les circonscriptions : le résultat dépend du découpage.</p>
+    </div></div>
+    <div class="step" data-ch="carro" data-s='{"cells":true,"pas":1000,"dec":20,"view":"centre"}'><div class="card">
+      <h2>Même taille, grille décalée de 200 m</h2>
+        </div></div>
+    <div class="step" data-ch="carro" data-s='{"cells":true,"pas":1000,"dec":30,"view":"centre"}'><div class="card">
+      <h2>Même taille, grille décalée de 300 m</h2>
+    </div></div>
+    <div class="step" data-ch="carro" data-s='{"cells":true,"pas":1000,"dec":40,"view":"centre"}'><div class="card">
+      <h2>Même taille, grille décalée de 400 m</h2>
     </div></div>
     <div class="step" data-ch="carro" data-s='{"cells":true,"pas":1000,"dec":50,"view":"centre"}'><div class="card">
       <h2>Même taille, grille décalée de 500 m</h2>
-      <p>On décale simplement la grille d'un demi-carreau. Aucun restaurant n'a bougé, et pourtant le carreau le plus dense n'en compte plus que <b>358</b> : le cœur de la ville est maintenant coupé entre plusieurs carreaux.</p>
-      <p>C'est le <b>problème de l'unité spatiale modifiable</b>, le même que pour les circonscriptions : le résultat dépend du découpage.</p>
+      <p>On obtient une tout autre carte, au moins localement.</p>
     </div></div>
     <div class="step play" data-ch="carro" data-s='{"cells":true,"pas":500,"dec":0,"view":"all","play":true}'><div class="card">
       <h2>À vous de poser la grille</h2>
@@ -417,7 +438,7 @@ dfn{font-style:normal;font-weight:600}
     <h2>Deuxième piste&nbsp;: lisser plutôt que compter</h2>
     <div class="prose">
       <p>Issues de la statistique non paramétrique, les méthodes de <b>lissage par noyau</b> consistent à estimer une densité en tout point de l’espace.</p>
-      <p>En pratique, on travaille toujours sur des carreaux, mais l’information portée par un carreau ne se limite plus à son emprise&nbsp;: elle résume ce qui se trouve dans un <b>rayon</b> autour de lui. Dès lors que ce rayon est suffisamment grand par rapport à la taille des carreaux, l’origine du carroyage n’intervient plus dans le résultat.</p>
+      <p>En pratique, on travaille toujours sur des carreaux, mais l’information portée par un carreau ne se limite plus à son emprise&nbsp;: elle résume ce qui se trouve dans un <b>rayon</b> autour de lui. Dès lors que ce rayon est suffisamment grand par rapport à la taille des carreaux, <b>l’origine du carroyage</b> n’intervient plus dans le résultat.</p>
       <p class="hl">Le rayon fixe le niveau de détail conservé&nbsp;: plus il est grand, moins on garde de détails&nbsp;; plus il est petit, plus on en conserve, au risque de conserver aussi du bruit.</p>
     </div>
     <a class="go" href="#ch-liss">Voir le lissage <span aria-hidden="true">↓</span></a>
@@ -427,24 +448,26 @@ dfn{font-style:normal;font-weight:600}
 <!-- ===================== 3. LISSAGE ===================== -->
 <section class="chap" id="ch-liss">
   <div class="steps">
-    <div class="step" data-ch="liss" data-s='{"r":0.5,"view":"all"}'><div class="card">
+    <div class="step" data-ch="liss" data-s='{"r":0.25,"view":"all"}'><div class="card">
       <p class="num">Le lissage</p>
       <h2>Ne plus dépendre d'une grille</h2>
       <p>Le <b>lissage</b> transforme le semis de points en surface continue : chaque restaurant diffuse son influence autour de lui, jusqu'à une distance <i>r</i>, selon un noyau biweight. La densité en un point est la somme de ces contributions :</p>
       <div class="formula" aria-label="f chapeau de x égale 3 sur pi r carré fois la somme des noyaux">f̂(x) = <span class="frac"><span>3</span><span>π r²</span></span> ∑<sub>‖x − x<sub>i</sub>‖ &lt; r</sub> (1 − ‖x − x<sub>i</sub>‖² / r²)²</div>
-      <p>Il n'y a plus de position de grille à choisir. Mais un nouveau paramètre apparaît : le <b>rayon</b>.</p>
+      <p>Il n'y a plus de position de grille à choisir. Mais un nouveau paramètre apparaît : le <b>rayon</b> ici de 250 m.</p>
     </div></div>
-    <div class="step" data-ch="liss" data-s='{"r":0.25,"view":"centre"}'><div class="card">
-      <h2>Rayon de 250 m : du bruit</h2>
+    <div class="step" data-ch="liss" data-s='{"r":0.50,"view":"all"}'><div class="card">
+      <h2>Rayon de 250 m : beaucoup de bruit</h2>
       <p>Avec un petit rayon, presque chaque restaurant ressort isolément : la surface reflète le hasard de l'implantation de chaque établissement.</p>
     </div></div>
+    <div class="step" data-ch="liss" data-s='{"r":0.50,"view":"all"}'><div class="card">
+      <h2>Rayon de 500 m : moins de bruit...</h2>
+      <p>...mais aussi moins de détails.</p>
+    </div></div>
     <div class="step" data-ch="liss" data-s='{"r":0.75,"view":"all"}'><div class="card">
-      <h2>Rayon de 750 m : les trois pôles</h2>
-      <p>Entre 0,6 et 1 km, les <b>trois pôles</b> de restauration ressortent clairement : c'est généralement un bon compromis entre détail et stabilité.</p>
+      <h2>Rayon de 750 m : une périphérie qui s'uniformise.</h2>
     </div></div>
     <div class="step" data-ch="liss" data-s='{"r":2.5,"view":"all"}'><div class="card">
-      <h2>Rayon de 2,5 km : un seul massif</h2>
-      <p>Avec un grand rayon, les pôles fusionnent : la carte est stable mais l'information locale a disparu. Le bon rayon dépend de <b>l'échelle du phénomène</b> que l'on étudie.</p>
+      <h2>Rayon de 2,5 km : on ne distingue plus aucun détail</h2>
     </div></div>
     <div class="step play" data-ch="liss" data-s='{"r":0.5,"view":"all","play":true}'><div class="card">
       <h2>À vous de choisir le rayon</h2>
@@ -531,6 +554,7 @@ dfn{font-style:normal;font-weight:600}
         <p class="cn">01</p>
         <h3>Densité ou part&nbsp;?</h3>
         <p>Une solution consiste à afficher les deux cartes côte à côte. Dans l’analyse des populations humaines, on constate alors souvent que la carte des densités ne fait que redessiner la ville&nbsp;: c’est là que se concentrent toutes les sous-populations, quelles qu’elles soient. La carte des parts, elle, révèle les spécialisations locales.</p>
+		<p>Les cartes de parts sont souvent très appréciées pour représenter des données. Elles ont pourtant une limite importante : elles peuvent donner l'impression de forts contrastes. En effet, lorsque les densités sont très faibles, les ratios deviennent très instables. Pour se prémunir contre cet artefact, il faut filtrer les carreaux à afficher et ne conserver que ceux dont la densité est suffisante, mais on perd alors de l'information.</p>
       </article>
 
       <article class="cbox">
@@ -944,7 +968,9 @@ function paintPoints(ctx, map, pts) {
 const $ = id => document.getElementById(id);
 const [xmin, xmax, ymin, ymax] = EXT;
 $('ctype').innerHTML = typeOptions();
-let pts = RESTOS, cells = new Map(), g = null, nodes = [], breaks = [], hover = null, pend = 0;
+// Seuils fixes (établissements / km²), communs à toutes les étapes du carroyage pour comparer les cartes
+const CBREAKS = [5, 25, 100, 250];
+let pts = RESTOS, cells = new Map(), g = null, nodes = [], breaks = CBREAKS, hover = null, pend = 0;
 const map = makeMap($('cfig'), $('cbase'));
 (window.MAPS = window.MAPS || {}).c = map;
 const ov = new Overlay(draw).addTo(map);
@@ -962,12 +988,12 @@ function compute() {
     cells.set(k, (cells.get(k) || 0) + 1);
   }
   const km2 = a * a / 1e6, v = Array.from(cells.values(), n => n / km2).sort((x, y) => x - y);
-  breaks = jenksOf(v);
   const nmax = Math.max(0, ...cells.values()), tot = g.nx * g.ny;
   $('cpasV').textContent = a >= 1000 ? fr(a / 1000, 2) + ' km' : a + ' m';
   $('cdecV').textContent = Math.round(dec * 100) + ' % du carreau';
   $('cstat').textContent = `${tot} carreaux de ${a} m, dont ${cells.size} occupés (${Math.round(100 * cells.size / tot)} %). Maximum : ${nmax} établissement${nmax > 1 ? 's' : ''} dans un carreau, soit ${fr(nmax / km2)} / km².`;
-  $('cleg').innerHTML = legendHtml(breaks, v[v.length - 1] || 0);
+  const lim = [0, ...CBREAKS];
+  $('cleg').innerHTML = COLS.map((c, i) => `<div><i style="background:${c}"></i>${i === 0 ? 'moins de ' + lim[1] : i === NCL - 1 ? lim[i] + ' et plus' : lim[i] + ' à ' + lim[i + 1]}${i === NCL - 1 ? ' établissements / km²' : ''}</div>`).join('');
 }
 const cls = v => { let i = 0; while (i < breaks.length && v >= breaks[i]) i++; return i; };
 
@@ -1025,7 +1051,9 @@ const nx = Math.ceil((xmax - xmin) / PAS), ny = Math.ceil((ymax - ymin) / PAS), 
 const nodes = [];
 for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) nodes.push(LAEA.inv(xmin + i * PAS, ymin + j * PAS));
 $('rtype').innerHTML = typeOptions();
-let pts = RESTOS, dens = null, breaks = [], hover = null, pend = 0;
+// Seuils fixes (établissements / km²), identiques à ceux du carroyage, pour comparer les rayons entre eux
+const RBREAKS = [5, 25, 100, 250];
+let pts = RESTOS, dens = null, breaks = RBREAKS, hover = null, pend = 0;
 const map = makeMap($('rfig'), $('rbase'));
 (window.MAPS = window.MAPS || {}).r = map;
 const ov = new Overlay(draw).addTo(map);
@@ -1049,10 +1077,11 @@ function compute() {
   let max = 0;
   for (let q = 0; q < dens.length; q++) { dens[q] *= k; if (dens[q] > max) max = dens[q]; }
   const v = Array.from(dens).filter(d => d > 0).sort((a, b) => a - b);
-  breaks = jenksOf(v);
+  breaks = RBREAKS;
   $('rayonV').textContent = fr(+$('rayon').value, 2) + ' km';
   $('rstat').textContent = `Densité max : ${fr(max)} restaurants / km² (${v.length} carreaux non nuls sur ${nx * ny}).`;
-  $('rleg').innerHTML = legendHtml(breaks, max);
+  const lim = [0, ...RBREAKS];
+  $('rleg').innerHTML = COLS.map((c, i) => `<div><i style="background:${c}"></i>${i === 0 ? 'moins de ' + lim[1] : i === NCL - 1 ? lim[i] + ' et plus' : lim[i] + ' à ' + lim[i + 1]}${i === NCL - 1 ? ' établissements / km²' : ''}</div>`).join('');
 }
 const cls = v => { let i = 0; while (i < breaks.length && v >= breaks[i]) i++; return i; };
 
